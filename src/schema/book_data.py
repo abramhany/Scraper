@@ -1,0 +1,12 @@
+from pydantic import BaseModel, Field
+
+class Book_data(BaseModel):
+    title : str | None
+    product_url : str | None
+    price_text : str| None
+    availability_text : str| None
+    rating_text : str| None
+    description : str| None
+    source_page : str| None
+    fetched_at : str| None
+
