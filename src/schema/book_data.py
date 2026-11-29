@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 class Book_data(BaseModel):
     title : str | None
     product_url : str | None
-    price_text : str| None
+    price_gbp : float| None
     availability_text : str| None
     rating_text : str| None
     description : str| None

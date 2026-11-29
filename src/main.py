@@ -1,3 +1,4 @@
+from decimal import Decimal
 import requests
 import os
 from bs4 import BeautifulSoup
@@ -6,6 +7,10 @@ from urllib.parse import urljoin
 from schema.book_data import Book_data
 from time import gmtime, strftime
 from pprint import pprint
+import json
+
+
+
 def page_parser(url: str,page_number:str="1", timeout: float = 10,name=None):
     if not name:
         location = f"cache\\catalogue-page-{page_number}.html"
@@ -63,6 +68,7 @@ def link_parser(loctaion):
         with open(loctaion)as file:
         
             soup = BeautifulSoup(file,'html.parser')
+
     except FileNotFoundError as e:
         return e
     
@@ -71,27 +77,36 @@ def link_parser(loctaion):
     urls = [row.find('a').get('href') for row in rows]
     
     urls.append(next_url)
+
     return urls
 
 
 def book_parser(linked_dic:dict,timeout=5):
     books_data = []
+
     for original_link , book_links in linked_dic.items():
+         
          for link in book_links:
-            time.sleep(1)
-            res = requests.get(
-                 link,
-                 headers={
-                     "user-agent": "FlyRankInternshipA9/1.0 (https://github.com/abramhany/Scraper)"
-                 },
-                 timeout=timeout
-             )
+
+            time.sleep(2)
+            try:
+                res = requests.get(
+                    link,
+                    headers={
+                        "user-agent": "FlyRankInternshipA9/1.0 (https://github.com/abramhany/Scraper)"
+                    },
+                    timeout=timeout
+                )
+            except Exception as e:
+                return e
             soup = BeautifulSoup(res.text,'html.parser')
             book_name = soup.find('div',class_="col-sm-6 product_main").find('h1').get_text()
-            price = soup.find('p',class_="price_color").get_text()
+            money = soup.find('p',class_="price_color").get_text()[2:]
+            price = float(money.strip())
             stock = soup.find('p',class_="instock availability").get_text(strip=True)
             description = soup.find("article",class_="product_page").find_all('p')[3].get_text()
             time_new = strftime("%Y-%m-%dT%H:%M:%SZ", gmtime())
+
             if soup.find("p",class_="star-rating One"):
                 review_star = "One"
             elif soup.find("p",class_="star-rating Two"):
@@ -102,24 +117,55 @@ def book_parser(linked_dic:dict,timeout=5):
                 review_star = "Four"
             else:
                 review_star = "Five"
+            try: 
 
-            book =Book_data(title= book_name,
-                    product_url=link,
-                    price_text=price,
-                    description=description,
-                    source_page=original_link,
-                    availability_text=stock,
-                    fetched_at=str(time_new),
-                    rating_text=review_star
-                    ).model_dump_json()
-            books_data.append(book)
-            print(book)
+                book_json =Book_data(title= book_name,
+                        product_url=link,
+                        price_gbp=price,
+                        description=description,
+                        source_page=original_link,
+                        availability_text=stock,
+                        fetched_at=str(time_new),
+                        rating_text=review_star
+                        ).model_dump_json(indent=8)
+                
+
+                if not os.path.exists("output\\books.json"):
+                            
+                            with open("output\\books.json",'w')as file:
+
+                                file.write(book_json)
+                                file.close()
+
+                else :
+                         with open("output\\books.json",'+a')as file:
+                            file.write(book_json)
+                            file.close()
+
+                books_data.append(book_json)
+
+            except Exception as e :
+
+                error = {e:book_json}
+                json_error = json.dumps(error,indent=2)
+
+                if not os.path.exists("output\\Error.json"):
+                    with open("output\\Error.json",'w')as file:
+                        file.write(json_error)
+                        file.close()
+                else :
+                    with open("output\\Error.json",'+a')as file:
+                        file.write(json_error)
+                        file.close()
+            print(book_json)
+
     return books_data
 if __name__ == "__main__":
 
     book_url = "https://books.toscrape.com/robots.txt"
     abs_url = "https://books.toscrape.com/"
     site_url = ["https://books.toscrape.com/catalogue/page-1.html"]
+
     res = requests.get(book_url, timeout=5)
     
     if res.status_code == 404:
