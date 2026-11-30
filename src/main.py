@@ -213,8 +213,7 @@ if __name__ == "__main__":
         site_url.append(abs_urls.pop(-1)) 
         all_urls.extend(abs_urls)
 
-print(link_dict)
-print(len(link_dict))
+
 
 cache_lenght = len(os.listdir("cache\\"))
 
@@ -227,14 +226,11 @@ report= book_parser(link_dict)
 end_timer = time.perf_counter()
 report['duration'] =  end_timer - start_timer
 report['cache hit'] = len(CHACHE_HIT)
-report = json.dumps(report,indent=7)
-print(report)
+report_text = json.dumps(report,indent=7)
+print(report_text)
 
-if not os.path.exists("output\\Report.json"):
-        with open("output\\Report.json",'w')as file:
-            file.write(report)
-            file.close()
-else :
-        with open("output\\Report.json",'+a')as file:
-            file.write(report)
-            file.close()
+with open("output\\run-report.json",'w', encoding="utf-8") as file:
+        file.write(report_text)
+
+with open("output\\Report.json",'w', encoding="utf-8") as file:
+        file.write(report_text)
