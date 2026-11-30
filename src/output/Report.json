@@ -1,0 +1,81 @@
+{
+       "start time": "2026-11-30T00:44:00Z",
+       "pages fetched": 3,
+       "valid records": 3,
+       "invalid records": 0,
+       "failed pages": 0,
+       "duration": 10.890142199998081,
+       "cache hit": 3
+}{
+       "start time": "2026-11-30T00:45:15Z",
+       "pages fetched": 3,
+       "valid records": 3,
+       "invalid records": 0,
+       "failed pages": 2,
+       "duration": 10.918142599999555,
+       "cache hit": 3
+}{
+       "start time": "2026-11-30T00:45:44Z",
+       "pages fetched": 3,
+       "valid records": 4,
+       "invalid records": 0,
+       "failed pages": 1,
+       "duration": 10.90532340000209,
+       "cache hit": 3
+}{
+       "start time": "2026-11-30T00:46:39Z",
+       "pages fetched": 3,
+       "valid records": 4,
+       "invalid records": 0,
+       "failed pages": 1,
+       "duration": 10.907405600002676,
+       "cache hit": 3
+}{
+       "start time": "2026-11-30T00:48:52Z",
+       "pages fetched": 3,
+       "valid records": 4,
+       "invalid records": 0,
+       "failed pages": 1,
+       "duration": 11.026437400003488,
+       "cache hit": 3
+}{
+       "start time": "2026-11-30T00:49:32Z",
+       "pages fetched": 3,
+       "valid records": 4,
+       "invalid records": 0,
+       "failed pages": 1,
+       "duration": 10.963931300000695,
+       "cache hit": 3
+}{
+       "start time": "2026-11-30T00:50:17Z",
+       "pages fetched": 3,
+       "valid records": 4,
+       "invalid records": 0,
+       "failed pages": 1,
+       "duration": 10.905116299996735,
+       "cache hit": 3
+}{
+       "start time": "2026-11-30T00:51:43Z",
+       "pages fetched": 3,
+       "valid records": 4,
+       "invalid records": 0,
+       "failed pages": 1,
+       "duration": 10.903466000003391,
+       "cache hit": 3
+}{
+       "start time": "2026-11-30T00:58:32Z",
+       "pages fetched": 3,
+       "valid records": 3,
+       "invalid records": 1,
+       "failed pages": 1,
+       "duration": 10.877313000004506,
+       "cache hit": 3
+}{
+       "start time": "2026-11-30T01:00:26Z",
+       "pages fetched": 60,
+       "valid records": 60,
+       "invalid records": 0,
+       "failed pages": 0,
+       "duration": 47.531981899999664,
+       "cache hit": 3
+}
